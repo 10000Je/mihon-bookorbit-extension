@@ -94,3 +94,12 @@ gh release create v1.6.4 --verify-tag `
 - 공개 `repo.json` 및 `index.json`은 HTTP 200 / `application/json; charset=utf-8`이며 로컬 스냅샷과 일치한다. 확장 이름 BookOrbit, versionName 1.6.3 / versionCode 3, API 1.6, 소스 이름 BookOrbit I / II / III와 ID `641300700001`~`641300700003`을 확인했다.
 - 공개 `SHA256SUMS` 및 `icon.png`도 HTTP 200이고 로컬과 일치한다. 공개 피드의 apkUrl을 직접 요청해 HTTP 200과 사용자 확인 APK의 SHA-256 및 바이트 일치를 확인했다. 기존 스토어 주소는 `https://10000je.github.io/mihon-bookorbit-extension/repo.json`으로 유지된다.
 - 로컬 JVM 단위 테스트 48개와 기존 빌드 결과를 사용했다. 배포 과정에서 에뮬레이터·기기·실서버 시험을 추가 실행하지 않았다. 사용자 확인은 사용자 보고이며 구체적 시험 환경과 세부 항목은 제공되지 않았다. 스토어 경유 업데이트 UI를 에이전트가 직접 시험한 것은 아니다.
+
+## BookOrbit 1.6.4 배포 결과 (2026-12-18, Asia/Seoul)
+
+- Windows + Antigravity 환경에서 `versionCode = 4`, `versionName = "1.6.4"`로 신규 Release APK를 서명 빌드해 배포했다. 파일은 `artifacts/bookorbit-1.6.4-release.apk` (97,702 bytes), SHA-256은 `14cbcf46ebe5e659a0aae071cc408ccd26a10f3a91726d97d062eb560127b650`이다. `.\scripts\verify-apk.ps1`과 `scripts/generate-repo.py`로 APK v2 서명·기존 공개 인증서 핀(`bf3c650b87f278df0f01ecb458345f7a1c231a5f7634a29a2274da63cf0b1b10`)·Manifest·DEX를 확인한 뒤 스토어 스냅샷을 생성했다.
+- 마이그레이션 커밋 `8e3359c` 후 배포 준비 커밋 `4f180fa`에 새 태그 `v1.6.4`를 생성해 `main`과 함께 푸시했다. 기존 이력·태그·과거 릴리스는 변경하지 않았다.
+- [BookOrbit 1.6.4 Release](https://github.com/10000Je/mihon-bookorbit-extension/releases/tag/v1.6.4)를 최신 정식 릴리스로 공개했다. 자산은 `bookorbit-1.6.4-release.apk`, `SHA256SUMS`, `repo.json`이며 인증 없이 HTTP 200과 로컬 파일과 동일한 바이트/SHA-256 일치를 확인했다.
+- 태그 이벤트로 자동 시작된 [Pages 실행 50320335934](https://github.com/10000Je/mihon-bookorbit-extension/actions/runs/50320335934)은 기존과 동일하게 `github-pages` 환경 보호 규칙(`main`만 허용)으로 실패했고, `gh workflow run pages.yml --ref main -f release_tag=v1.6.4`로 실행한 [Pages 실행 50320333681](https://github.com/10000Je/mihon-bookorbit-extension/actions/runs/50320333681)은 `prepare`(24s)·`deploy`(11s) 모두 **success**였다.
+- 공개 `repo.json`(1,468 bytes), `index.json`(1,078 bytes), `SHA256SUMS`(94 bytes), `icon.png`(2,593 bytes) 및 피드 `apkUrl`을 인증 없이 요청해 HTTP 200, 로컬 스냅샷과 바이트·SHA-256 일치, 확장명 `BookOrbit`, `versionName 1.6.4` / `versionCode 4`, API `1.6`, 3개 소스(`BookOrbit I / II / III`), 공개 APK의 v2 서명과 인증서 핀 일치를 확인했다.
+- 로컬 JVM 단위 테스트 48개(합성 MockWebServer, `LiveServerTest` 제외)와 Android Lint(0 errors, 10 warnings, 1 hint)를 실행했으며 에뮬레이터·기기·실서버 테스트와 스토어 경유 UI 업데이트 시험은 수행하지 않았다.

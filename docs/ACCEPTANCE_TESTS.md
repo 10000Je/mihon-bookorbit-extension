@@ -1,6 +1,16 @@
 # 완료 판정 및 테스트 케이스
 
-## 1.6.3: 전체 라이브러리와 BookOrbit 명칭
+## 1.6.4: Windows·Antigravity 빌드/배포 검증
+
+기능 코드는 1.6.3과 동일하며 Windows + Antigravity 환경에서 로컬 JVM 단위 테스트 48개(합성 MockWebServer), Android Lint(오류 0), Release APK 빌드·정적 서명·공개 Release/Pages 배포 검증을 수행했다. 에뮬레이터·기기·실서버 검증은 수행하지 않았다.
+
+- [x] Windows PowerShell에서 `.\gradlew.bat :app:testDebugUnitTest --rerun` 48개 전부 통과, `LiveServerTest` 제외
+- [x] `app/build.gradle.kts` `versionCode = 4`, `versionName = "1.6.4"` 서명 Release APK 빌드 및 Android Lint(0 errors, 10 warnings, 1 hint) 통과
+- [x] `.\scripts\verify-apk.ps1` 및 `scripts/generate-repo.py`로 v2 서명·기존 인증서 핀(`bf3c650b...`)·Manifest(`extensionLib=1.6`)·DEX 확인
+- [x] v1.6.4 Release 및 Mihon Pages 스토어 배포([50320333681](https://github.com/10000Je/mihon-bookorbit-extension/actions/runs/50320333681)), 공개 JSON/APK HTTP 200·바이트·체크섬·서명 일치 확인
+- [ ] 에이전트의 실제 Mihon 설치·신뢰 승인·스토어 업데이트 UI·실서버 자동 재검증 — 미실행
+
+## 과거 1.6.3: 전체 라이브러리와 BookOrbit 명칭
 
 기능 테스트는 로컬 JVM 단위 테스트 48개다. 이전 APK 빌드 요청을 이어 Debug/Release 빌드 및 정적 서명 검사를 수행했다. 실제 기기·에뮬레이터·실서버 검증을 의미하지 않는다.
 

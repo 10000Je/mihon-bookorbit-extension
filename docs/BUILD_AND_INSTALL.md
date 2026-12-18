@@ -109,7 +109,16 @@ adb install -r artifacts\bookorbit-1.6.3-release.apk
 
 fixture 구성: 첫 라이브러리에 EPUB 전용 작품, CBZ 시리즈, 실제 RAR 기반 CBR 시리즈, 실제 7z 기반 CB7 시리즈, EPUB+CBZ 혼합 작품, 비시리즈 CBZ 도서. 다른 두 라이브러리에 각각 CBZ 작품 하나. 각 만화는 원본 생성 PNG 3장을 포함합니다. 테스트는 EPUB 검색 제외, 총 7작품, 각 챕터와 페이지 수, 21개 PNG 실제 바이트, 인증된 표지를 확인합니다. 잘못된 TLS 구현으로 시험을 통과시키지 않으며 신뢰 인증서는 테스트 클라이언트에만 추가합니다. 프로덕션 소스는 기본 TLS 검증을 유지합니다.
 
-## 현재 1.6.3 산출물
+## 현재 1.6.4 산출물
+
+- 설치용 Release: `artifacts/bookorbit-1.6.4-release.apk` (97,702 bytes, SHA-256 `14cbcf46ebe5e659a0aae071cc408ccd26a10f3a91726d97d062eb560127b650`, 기존 Release와 동일한 서명)
+- 체크섬: `artifacts/SHA256SUMS-1.6.4`
+- Manifest·서명·클래스 검사: `artifacts/apk-verification-1.6.4.txt`
+- 단위 테스트·Lint: 로컬 JVM 단위 테스트 48개 통과(`LiveServerTest` 제외), `:app:lintDebug` 0 errors / 10 warnings / 1 hint
+
+앱 이름은 BookOrbit, 소스는 BookOrbit I / II / III입니다. [1.6.4 Release](https://github.com/10000Je/mihon-bookorbit-extension/releases/tag/v1.6.4) 또는 기존 Mihon 스토어에서 설치·업데이트할 수 있습니다. Windows + Antigravity 환경에서 서명 빌드 및 공개 배포를 검증했으며, 에뮬레이터·기기·실서버 시험은 수행하지 않았습니다.
+
+## 과거 1.6.3 산출물
 
 - 설치용 Release: `artifacts/bookorbit-1.6.3-release.apk` (기존 Release와 동일한 서명)
 - 개발용 Debug: `artifacts/bookorbit-1.6.3-debug.apk`

@@ -1,6 +1,22 @@
 # 빌드·검증 기록
 
-## 현재 변경: BookOrbit 1.6.3 (versionCode 3)
+## 현재 변경: BookOrbit 1.6.4 (versionCode 4)
+
+2026-12-18 (Asia/Seoul). Windows 11 + Antigravity 환경으로 마이그레이션한 뒤 기존 1.6.3 기능·패키지(`app.bookorbit.mihonext`)·고정 3소스(`BookOrbit I / II / III`, ID `641300700001`~`641300700003`)·서명 키(`bf3c650b87f278df0f01ecb458345f7a1c231a5f7634a29a2274da63cf0b1b10`)를 그대로 유지하여 `versionCode = 4`, `versionName = "1.6.4"`로 신규 빌드 및 공개 배포를 수행했다.
+
+Windows PowerShell에서 `.\gradlew.bat :app:testDebugUnitTest --rerun :app:assembleRelease :app:lintDebug`를 실행했고(Android Lint `[PropertyEscape]` 대응을 위해 `local.properties`에 `sdk.dir=C\:/Users/ssh03/AppData/Local/Android/Sdk` 적용 후 `--rerun` 재실행), 로컬 JVM 단위 테스트 **48개 통과 / 실패 0 / 오류 0 / skip 0**(`ProtocolTest` 16, `ComicFormatTest` 3, `FilteredPagerTest` 6, `LibraryCataloguePagerTest` 8, `IdentityAndSettingsTest` 5, `LibrarySelectionTest` 10; `LiveServerTest` 제외, 합성 MockWebServer 응답)과 Android Lint **0 errors, 10 warnings, 1 hint**를 확인했다. 에뮬레이터·물리 기기·실서버 테스트는 실행하지 않았다.
+
+| 산출물 | 상대 경로 | SHA-256 |
+|---|---|---|
+| 설치용 Release (97,702 bytes) | `artifacts/bookorbit-1.6.4-release.apk` | `14cbcf46ebe5e659a0aae071cc408ccd26a10f3a91726d97d062eb560127b650` |
+
+Release 절대 경로: `C:\Users\ssh03\Documents\workspace\mihon-bookorbit-extension\artifacts\bookorbit-1.6.4-release.apk`. 체크섬 파일: `artifacts/SHA256SUMS-1.6.4`. 검사 기록: `artifacts/apk-verification-1.6.4.txt`. `.\scripts\verify-apk.ps1` 및 SDK 36.0.0의 `apksigner.bat`·`apkanalyzer.bat`·`aapt2.exe`로 APK v2 서명, 기존 인증서 핀 일치, `versionCode="4"`, `versionName="1.6.4"`, `allowBackup="false"`, `extensionLib` float `1.6`, 호스트 스텁 미포함 DEX 구성을 확인했다.
+
+### 공개 배포 검증
+
+배포 준비 커밋 `4f180fa`와 태그 `v1.6.4`를 푸시한 뒤 [v1.6.4 Release](https://github.com/10000Je/mihon-bookorbit-extension/releases/tag/v1.6.4)에 `bookorbit-1.6.4-release.apk`, `repo/SHA256SUMS`, `repo/repo.json`을 공개했다. `main` 브랜치에서 수동 실행한 [Pages 실행 50320333681](https://github.com/10000Je/mihon-bookorbit-extension/actions/runs/50320333681)은 `prepare`와 `deploy` 모두 **success**였다. 인증 없이 공개 Release 자산 3종과 Pages 파일 4종(`repo.json`, `index.json`, `SHA256SUMS`, `icon.png`) 및 `repo.json`의 `apkUrl`을 내려받아 모두 HTTP 200, 바이트·SHA-256 일치 및 APK v2 서명·인증서 핀 일치를 확인했다. 실제 Android 기기/Mihon 스토어 UI 업데이트 시험은 미실행이다.
+
+## 과거 1.6.3 (versionCode 3)
 
 2026-11-18. 기본 라이브러리 선택/적용 설정과 선택 로직을 제거했다. **연결 확인 / 라이브러리 재검색** 성공 시 서버·계정·접근 가능한 전체 라이브러리를 자동 적용한다. 인기는 모든 라이브러리의 만화를 통합하며 필터는 전체 또는 특정 라이브러리로 제한한다. 앱/확장 표시 이름은 **BookOrbit**, 소스 이름은 **BookOrbit I / II / III**다. 기존 패키지·서명·소스 ID·작품 binding과 암호화 저장 경로는 보존했다.
 
