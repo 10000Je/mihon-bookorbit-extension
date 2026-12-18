@@ -2,7 +2,7 @@
 
 Mihon에서 개인 BookOrbit 서버의 만화를 읽기 위한 비공식 Android 확장입니다. **BookOrbit I / II / III**의 3개 소스를 제공하며, 각 소스에서 **필터 → 라이브러리**로 여러 라이브러리를 탐색합니다. CBZ·CBR·CB7 형식을 지원합니다.
 
-Android 8.0 이상이 필요합니다. 기존 1.6.1은 Mihon 0.21.3과 BookOrbit 3.8.0에서 검증했고, 1.6.3은 기본 라이브러리 설정 제거 및 인기 전체 라이브러리 표시를 도입했으며 사용자가 동작을 확인했습니다. 1.6.4는 기존 1.6.3 기능과 소스 ID·서명 키를 그대로 유지한 채 Windows·Antigravity 빌드/서명 파이프라인에서 로컬 JVM 단위 테스트 48개, Android Lint(오류 0), Release 빌드·v2 서명 검사를 통과한 버전입니다. 기기·실서버 자동 재검증은 수행하지 않았습니다. [1.6.4 Release](https://github.com/10000Je/mihon-bookorbit-extension/releases/tag/v1.6.4) 또는 아래 확장 스토어에서 설치할 수 있습니다.
+Android 8.0 이상이 필요합니다. 기존 1.6.1은 Mihon 0.21.3과 BookOrbit 3.8.0에서 검증했고, 1.6.3은 기본 라이브러리 설정 제거 및 인기 전체 라이브러리 표시를 도입했습니다. 1.6.4는 기존 1.6.3 기능과 소스 ID·서명 키를 그대로 유지한 채 Windows·Antigravity 빌드/서명 파이프라인에서 로컬 JVM 단위 테스트 48개, Android Lint(오류 0), Release 빌드·v2 서명 검사를 통과했고 사용자가 동작을 확인했습니다. 기기·실서버 자동 재검증은 수행하지 않았습니다. [1.6.4 Release](https://github.com/10000Je/mihon-bookorbit-extension/releases/tag/v1.6.4) 또는 아래 확장 스토어에서 설치할 수 있습니다.
 
 ## 설치
 

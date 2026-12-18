@@ -8,6 +8,7 @@
 - [x] `app/build.gradle.kts` `versionCode = 4`, `versionName = "1.6.4"` 서명 Release APK 빌드 및 Android Lint(0 errors, 10 warnings, 1 hint) 통과
 - [x] `.\scripts\verify-apk.ps1` 및 `scripts/generate-repo.py`로 v2 서명·기존 인증서 핀(`bf3c650b...`)·Manifest(`extensionLib=1.6`)·DEX 확인
 - [x] v1.6.4 Release 및 Mihon Pages 스토어 배포([50320333681](https://github.com/10000Je/mihon-bookorbit-extension/actions/runs/50320333681)), 공개 JSON/APK HTTP 200·바이트·체크섬·서명 일치 확인
+- [x] 사용자가 1.6.4의 정상 동작을 확인했다고 보고함 (세부 환경/시험 항목 미제공)
 - [ ] 에이전트의 실제 Mihon 설치·신뢰 승인·스토어 업데이트 UI·실서버 자동 재검증 — 미실행
 
 ## 과거 1.6.3: 전체 라이브러리와 BookOrbit 명칭

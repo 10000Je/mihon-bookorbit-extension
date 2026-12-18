@@ -8,7 +8,7 @@
 | Android Gradle Plugin | 8.13.2 |
 | Kotlin / serialization compiler | 2.4.0 |
 | SDK / Build Tools | Platform 36 / 36.0.0 |
-| JDK | 최소 17, 실행 검증은 OpenJDK 21.0.13 |
+| JDK | 최소 17, 실행 검증은 Linux OpenJDK 21.0.13 / Windows JDK 21.0.6 |
 | Android | minSdk 26, targetSdk 35 |
 | 호스트 API | tachiyomix 1.6.0 (Manifest 1.6), AndroidX Preference 1.2.1 |
 | 호스트 제공 라이브러리 | OkHttp 5.4.0, coroutines 1.10.2, serialization 1.7.3, Injekt 91edab2317 |
@@ -30,7 +30,7 @@
 .\gradlew.bat :app:testDebugUnitTest
 ```
 
-`LiveServerTest`는 기본 작업에서 제외하므로 실서버 설정 환경변수가 있어도 실행되지 않습니다. 에뮬레이터·기기 호출과 APK 빌드·설치·서명 검증은 별도 사용자 요청이 있을 때만 수행합니다. 1.6.3은 기능 테스트를 로컬 JVM 단위 테스트로 제한했고, 후속 APK 빌드 요청으로 Debug/Release 빌드·서명 검사를 추가 실행했습니다. 로컬 wrapper URL과 체크섬에 기존 사용자 변경이 있어 캐시된 Gradle 8.14.4를 직접 사용한 내역은 [VERIFICATION.md](VERIFICATION.md)에 기록했습니다.
+`LiveServerTest`는 기본 작업에서 제외하므로 실서버 설정 환경변수가 있어도 실행되지 않습니다. 에뮬레이터·기기 호출과 APK 빌드·설치·서명 검증은 별도 사용자 요청이 있을 때만 수행합니다. 1.6.3은 기능 테스트를 로컬 JVM 단위 테스트로 제한했고, 후속 APK 빌드 요청으로 Debug/Release 빌드·서명 검사를 추가 실행했습니다. 1.6.3 당시 로컬 wrapper URL/체크섬 변경으로 캐시된 Gradle 8.14.4를 직접 사용했던 내역은 [VERIFICATION.md](VERIFICATION.md)에 기록했으며, 1.6.4에서는 고정 Gradle 8.14.4 wrapper 설정을 복원해 Windows에서 `.\gradlew.bat`로 직접 실행합니다.
 
 ## 별도 빌드 요청 시 참고 명령
 
@@ -84,15 +84,15 @@ $env:BOOKORBIT_SIGNING_PROPERTIES = "$env:LOCALAPPDATA\bookorbit-mihon-extension
 
 ```sh
 # Linux / macOS
-adb install -r artifacts/bookorbit-1.6.3-release.apk
+adb install -r artifacts/bookorbit-1.6.4-release.apk
 ANDROID_HOME=/absolute/path/android-sdk ./scripts/verify-apk.sh \
-  artifacts/bookorbit-1.6.3-release.apk
+  artifacts/bookorbit-1.6.4-release.apk
 ```
 
 ```powershell
 # Windows PowerShell (local.properties 또는 ANDROID_HOME 사용)
-adb install -r artifacts\bookorbit-1.6.3-release.apk
-.\scripts\verify-apk.ps1 -Apk artifacts\bookorbit-1.6.3-release.apk
+adb install -r artifacts\bookorbit-1.6.4-release.apk
+.\scripts\verify-apk.ps1 -Apk artifacts\bookorbit-1.6.4-release.apk
 ```
 
 확장에는 Activity가 없으므로 Android 앱 서랍에서 실행하지 않습니다. Mihon에서 확장을 신뢰 승인한 후 소스 설정을 엽니다. APK 직접 설치가 가능하며, 스토어에서 설치·업데이트하려면 `https://10000je.github.io/mihon-bookorbit-extension/repo.json`을 Mihon 확장 스토어에 추가합니다. BookOrbit 서버 설정은 변경하지 않습니다. [GitHub 배포 절차](GITHUB_PUBLISHING.md)를 참고하세요.
@@ -116,7 +116,7 @@ fixture 구성: 첫 라이브러리에 EPUB 전용 작품, CBZ 시리즈, 실제
 - Manifest·서명·클래스 검사: `artifacts/apk-verification-1.6.4.txt`
 - 단위 테스트·Lint: 로컬 JVM 단위 테스트 48개 통과(`LiveServerTest` 제외), `:app:lintDebug` 0 errors / 10 warnings / 1 hint
 
-앱 이름은 BookOrbit, 소스는 BookOrbit I / II / III입니다. [1.6.4 Release](https://github.com/10000Je/mihon-bookorbit-extension/releases/tag/v1.6.4) 또는 기존 Mihon 스토어에서 설치·업데이트할 수 있습니다. Windows + Antigravity 환경에서 서명 빌드 및 공개 배포를 검증했으며, 에뮬레이터·기기·실서버 시험은 수행하지 않았습니다.
+앱 이름은 BookOrbit, 소스는 BookOrbit I / II / III입니다. [1.6.4 Release](https://github.com/10000Je/mihon-bookorbit-extension/releases/tag/v1.6.4) 또는 기존 Mihon 스토어에서 설치·업데이트할 수 있습니다. Windows + Antigravity 환경에서 서명 빌드 및 공개 배포를 검증했고 사용자가 정상 동작을 확인했으며, 에이전트의 에뮬레이터·기기·실서버 시험은 수행하지 않았습니다.
 
 ## 과거 1.6.3 산출물
 
@@ -136,7 +136,7 @@ fixture 구성: 첫 라이브러리에 EPUB 전용 작품, CBZ 시리즈, 실제
 - Manifest·서명·클래스 검사: `artifacts/apk-verification-1.6.2.txt`
 - 단위 테스트 보고서: `app/build/reports/tests/testDebugUnitTest/index.html`
 
-Release APK를 Android에서 열어 설치한 뒤 Mihon에서 신뢰 승인이 요청되면 승인합니다. 이번에 기기 설치나 읽기 검증은 실행하지 않았습니다. 1.6.2는 공개 배포하지 않았으며 현재 공개 버전은 1.6.3입니다.
+Release APK를 Android에서 열어 설치한 뒤 Mihon에서 신뢰 승인이 요청되면 승인합니다. 이번에 기기 설치나 읽기 검증은 실행하지 않았습니다. 1.6.2는 공개 배포하지 않았으며 현재 공개 버전은 1.6.4입니다.
 
 ## 과거 1.6.1 산출물
 

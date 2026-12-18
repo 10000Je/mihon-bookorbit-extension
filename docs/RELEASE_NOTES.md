@@ -1,8 +1,8 @@
 # BookOrbit 1.6.4
 
 - 기능·패키지(`app.bookorbit.mihonext`)·고정 3소스(`BookOrbit I / II / III`, ID `641300700001`~`641300700003`) 및 릴리스 서명 키는 1.6.3과 동일하며, `versionCode`를 `4`, `versionName`을 `1.6.4`로 올렸습니다.
-- Windows + Antigravity 빌드·서명 환경에서 재빌드했으며 로컬 JVM 단위 테스트 **48개**(합성 MockWebServer 응답, `LiveServerTest` 제외), Android Lint(오류 0, 경고 10, 힌트 1), Release APK 빌드·v2 서명 검사를 통과했습니다. 에뮬레이터·기기·실서버 자동 재검증은 수행하지 않았습니다.
-- [1.6.4 Release](https://github.com/10000Je/mihon-bookorbit-extension/releases/tag/v1.6.4)와 기존 Mihon 스토어 주소로 배포합니다. 로컬 설치용 파일: `artifacts/bookorbit-1.6.4-release.apk`, 체크섬: `artifacts/SHA256SUMS-1.6.4`. 기존 Release와 같은 인증서입니다.
+- Windows + Antigravity 빌드·서명 환경에서 재빌드했으며 로컬 JVM 단위 테스트 **48개**(합성 MockWebServer 응답, `LiveServerTest` 제외), Android Lint(오류 0, 경고 10, 힌트 1), Release APK 빌드·v2 서명 검사를 통과했고 사용자가 동작을 확인했습니다. 에뮬레이터·기기·실서버 자동 재검증은 수행하지 않았습니다.
+- [1.6.4 Release](https://github.com/10000Je/mihon-bookorbit-extension/releases/tag/v1.6.4)와 기존 Mihon 스토어 주소로 배포했습니다. 로컬 설치용 파일: `artifacts/bookorbit-1.6.4-release.apk`, 체크섬: `artifacts/SHA256SUMS-1.6.4`. 기존 Release와 같은 인증서입니다.
 
 아래는 이전 버전의 기록입니다.
 

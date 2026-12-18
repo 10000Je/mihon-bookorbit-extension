@@ -14,7 +14,7 @@ Release 절대 경로: `C:\Users\ssh03\Documents\workspace\mihon-bookorbit-exten
 
 ### 공개 배포 검증
 
-배포 준비 커밋 `4f180fa`와 태그 `v1.6.4`를 푸시한 뒤 [v1.6.4 Release](https://github.com/10000Je/mihon-bookorbit-extension/releases/tag/v1.6.4)에 `bookorbit-1.6.4-release.apk`, `repo/SHA256SUMS`, `repo/repo.json`을 공개했다. `main` 브랜치에서 수동 실행한 [Pages 실행 50320333681](https://github.com/10000Je/mihon-bookorbit-extension/actions/runs/50320333681)은 `prepare`와 `deploy` 모두 **success**였다. 인증 없이 공개 Release 자산 3종과 Pages 파일 4종(`repo.json`, `index.json`, `SHA256SUMS`, `icon.png`) 및 `repo.json`의 `apkUrl`을 내려받아 모두 HTTP 200, 바이트·SHA-256 일치 및 APK v2 서명·인증서 핀 일치를 확인했다. 실제 Android 기기/Mihon 스토어 UI 업데이트 시험은 미실행이다.
+배포 준비 커밋 `4f180fa`와 태그 `v1.6.4`를 푸시한 뒤 [v1.6.4 Release](https://github.com/10000Je/mihon-bookorbit-extension/releases/tag/v1.6.4)에 `bookorbit-1.6.4-release.apk`, `repo/SHA256SUMS`, `repo/repo.json`을 공개했다. `main` 브랜치에서 수동 실행한 [Pages 실행 50320333681](https://github.com/10000Je/mihon-bookorbit-extension/actions/runs/50320333681)은 `prepare`와 `deploy` 모두 **success**였다. 인증 없이 공개 Release 자산 3종과 Pages 파일 4종(`repo.json`, `index.json`, `SHA256SUMS`, `icon.png`) 및 `repo.json`의 `apkUrl`을 내려받아 모두 HTTP 200, 바이트·SHA-256 일치 및 APK v2 서명·인증서 핀 일치를 확인했다. 공개 배포 이후 사용자가 `1.6.4`의 정상 동작을 확인했다고 보고했으며(세부 환경·시험 항목 미제공), 에이전트의 실제 Android 기기·Mihon 스토어 UI·실서버 시험은 미실행이다.
 
 ## 과거 1.6.3 (versionCode 3)
 
