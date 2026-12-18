@@ -42,13 +42,13 @@ export ANDROID_HOME=/absolute/path/android-sdk
 ```
 
 ```powershell
-# Windows PowerShell (local.properties에 sdk.dir=C:/Users/<user>/AppData/Local/Android/Sdk 설정 가능)
+# Windows PowerShell (local.properties에 sdk.dir=C\:/Users/<user>/AppData/Local/Android/Sdk 설정 가능)
 $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
 .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug
 .\gradlew.bat :app:assembleRelease :app:lintDebug
 ```
 
-SDK 설치 예: Android Studio SDK Manager 또는 공식 command-line tools(`sdkmanager` / `sdkmanager.bat`)에서 `platforms;android-36`, `build-tools;36.0.0`, `platform-tools`를 설치합니다. `local.properties`는 로컬에서만 사용하며 Windows에서는 역슬래시 이스케이프 오류를 피하기 위해 `sdk.dir=C:/Users/<user>/AppData/Local/Android/Sdk`처럼 슬래시(`/`)를 사용합니다. Gradle Wrapper는 distribution checksum을 확인하며 별도 시스템 Gradle 설치가 필요 없습니다.
+SDK 설치 예: Android Studio SDK Manager 또는 공식 command-line tools(`sdkmanager` / `sdkmanager.bat`)에서 `platforms;android-36`, `build-tools;36.0.0`, `platform-tools`를 설치합니다. `local.properties`는 로컬에서만 사용하며 Windows에서는 Java `.properties` 드라이브 콜론(`:`) 이스케이프 Lint(`[PropertyEscape]`)를 만족하도록 `sdk.dir=C\:/Users/<user>/AppData/Local/Android/Sdk`처럼 콜론 앞 역슬래시와 슬래시(`/`)를 사용합니다. Gradle Wrapper는 distribution checksum을 확인하며 별도 시스템 Gradle 설치가 필요 없습니다.
 
 `app/build/outputs/apk/debug/app-debug.apk`는 개발 키로 서명되어 즉시 설치 가능합니다. release는 아래 키 설정이 있을 때만 서명합니다.
 

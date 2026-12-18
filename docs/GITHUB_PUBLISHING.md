@@ -34,35 +34,35 @@ GitHub 저장소의 Pages source는 **GitHub Actions** (`build_type=workflow`)�
 # Linux / macOS
 ANDROID_HOME=/absolute/android-sdk \
   python3 scripts/generate-repo.py \
-    --apk artifacts/bookorbit-1.6.3-release.apk \
-    --repository 10000Je/mihon-bookorbit-extension --tag v1.6.3
+    --apk artifacts/bookorbit-1.6.4-release.apk \
+    --repository 10000Je/mihon-bookorbit-extension --tag v1.6.4
 ```
 
 ```powershell
 # Windows PowerShell (ANDROID_HOME 또는 local.properties의 sdk.dir 사용)
 python scripts/generate-repo.py `
-  --apk artifacts\bookorbit-1.6.3-release.apk `
-  --repository 10000Je/mihon-bookorbit-extension --tag v1.6.3
+  --apk artifacts\bookorbit-1.6.4-release.apk `
+  --repository 10000Je/mihon-bookorbit-extension --tag v1.6.4
 ```
 
 4. 릴리스 노트·검증 기록·생성한 `repo/` 스냅샷을 갱신하고 커밋·푸시한다. 새 태그를 해당 커밋에 만들고 푸시한다. 기존 태그나 릴리스 파일은 덮어쓰지 않는다.
-5. GitHub Release에 **서명된 release APK 하나**, `repo/SHA256SUMS`, `repo/repo.json`을 첨부하여 발행한다. 다음은 1.6.3 명령 예시다. 릴리스 노트 파일에는 해당 버전 내용만 넣는다.
+5. GitHub Release에 **서명된 release APK 하나**, `repo/SHA256SUMS`, `repo/repo.json`을 첨부하여 발행한다. 다음은 1.6.4 명령 예시다. 릴리스 노트 파일에는 해당 버전 내용만 넣는다.
 
 ```sh
 # Linux / macOS
-gh release create v1.6.3 --verify-tag \
-  --title 'BookOrbit 1.6.3' --notes-file /absolute/path/release-notes-1.6.3.md \
-  artifacts/bookorbit-1.6.3-release.apk repo/SHA256SUMS repo/repo.json
+gh release create v1.6.4 --verify-tag \
+  --title 'BookOrbit 1.6.4' --notes-file /absolute/path/release-notes-1.6.4.md \
+  artifacts/bookorbit-1.6.4-release.apk repo/SHA256SUMS repo/repo.json
 ```
 
 ```powershell
 # Windows PowerShell
-gh release create v1.6.3 --verify-tag `
-  --title "BookOrbit 1.6.3" --notes-file C:\path\to\release-notes-1.6.3.md `
-  artifacts\bookorbit-1.6.3-release.apk repo\SHA256SUMS repo\repo.json
+gh release create v1.6.4 --verify-tag `
+  --title "BookOrbit 1.6.4" --notes-file C:\path\to\release-notes-1.6.4.md `
+  artifacts\bookorbit-1.6.4-release.apk repo\SHA256SUMS repo\repo.json
 ```
 
-6. Pages Actions 성공과 공개 JSON/APK의 HTTP 응답·서명·체크섬을 확인한다. 수동 재배포는 `gh workflow run pages.yml --ref main -f release_tag=v1.6.3`이다. 오래된 태그로 수동 실행하면 스토어도 그 버전으로 돌아가므로 최신 발행 버전을 지정한다.
+6. Pages Actions 성공과 공개 JSON/APK의 HTTP 응답·서명·체크섬을 확인한다. 수동 재배포는 `gh workflow run pages.yml --ref main -f release_tag=v1.6.4`이다. 오래된 태그로 수동 실행하면 스토어도 그 버전으로 돌아가므로 최신 발행 버전을 지정한다.
 
 ## 배포 전 재검증 (2026-11-18)
 

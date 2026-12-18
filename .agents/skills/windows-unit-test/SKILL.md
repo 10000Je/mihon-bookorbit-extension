@@ -29,6 +29,6 @@ Use this skill whenever asked to verify the codebase or run the default local JV
 ## Windows Troubleshooting
 
 - **PowerShell 5.1 syntax**: Never use `&&` or `||`; chain commands with `;` and check `$LASTEXITCODE`.
-- **`local.properties` path escaping**: Keep forward slashes (`sdk.dir=C:/Users/<user>/AppData/Local/Android/Sdk`) so Gradle and Python parse the path cleanly without backslash-escape errors.
+- **`local.properties` path escaping**: Keep `C\:/...` escaped colon and forward slashes (`sdk.dir=C\:/Users/<user>/AppData/Local/Android/Sdk`) so Gradle, Python, and Android Lint (`[PropertyEscape]`) parse the path cleanly without errors.
 - **Git filemode diffs**: If `gradlew` or `scripts/*.sh` show `100755 -> 100644`, run `git config --local core.filemode false`.
 - **Gradle wrapper mismatch**: `gradle/wrapper/gradle-wrapper.properties` must point to `gradle-8.14.4-bin.zip` with `distributionSha256Sum=f1771298a70f6db5a29daf62378c4e18a17fc33c9ba6b14362e0cdf40610380d`.

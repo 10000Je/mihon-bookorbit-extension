@@ -12,12 +12,12 @@
         "name": "BookOrbit",
         "packageName": "app.bookorbit.mihonext",
         "resources": {
-          "apkUrl": "https://github.com/10000Je/mihon-bookorbit-extension/releases/download/v1.6.3/bookorbit-1.6.3-release.apk",
+          "apkUrl": "https://github.com/10000Je/mihon-bookorbit-extension/releases/download/v1.6.4/bookorbit-1.6.4-release.apk",
           "iconUrl": "https://10000je.github.io/mihon-bookorbit-extension/icon.png"
         },
         "extensionLib": "1.6",
-        "versionCode": 3,
-        "versionName": "1.6.3",
+        "versionCode": 4,
+        "versionName": "1.6.4",
         "contentWarning": "UNSPECIFIED",
         "sources": [
           {
