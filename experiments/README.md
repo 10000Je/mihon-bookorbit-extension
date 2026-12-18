@@ -2,7 +2,7 @@
 
 프로덕션 APK에는 이 폴더의 코드가 포함되지 않는다. 별도 임시 패키지 `app.bookorbit.mihonprobe`로 공식 Mihon v0.21.3 / Android 11 에뮬레이터에서 실행했다. 기존 확장 소스는 사용하지 않는다.
 
-`python3 scripts/build-registry-probe.py`는 저장소의 독립 코드를 임시 폴더로 복사해 프로브를 빌드한다. SDK/JDK 설정은 본 프로젝트와 같다. 임시 APK를 에뮬레이터에 설치하고 Mihon에서 신뢰 승인한다.
+`python3 scripts/build-registry-probe.py`(Windows PowerShell에서는 `python scripts/build-registry-probe.py`)는 저장소의 독립 코드를 임시 폴더로 복사해 프로브를 빌드한다(`gradlew` / `gradlew.bat` 자동 선택). SDK/JDK 설정은 본 프로젝트와 같다. 임시 APK를 에뮬레이터에 설치하고 Mihon에서 신뢰 승인한다.
 
 캐시 파일은 테스트 호스트의 `noBackupFilesDir/bookorbit-cached-registry-probe.json`이다. 파일이 없으면 Guide 하나, 있으면 `[{"id":1,"name":"A"},…]`의 Library마다 하나를 반환한다. 네트워크 호출은 없다. 실제 BookOrbit 테스트 서버의 GET libraries에서 얻은 3개 id/name 배열을 사용했다. 키·서버 주소는 이 파일에 넣지 않는다.
 

@@ -27,4 +27,4 @@ Android 8.0 이상이 필요합니다. 기존 1.6.1은 Mihon 0.21.3과 BookOrbit
 
 기존 1~3번 소스의 ID와 작품 식별자는 이름 변경 후에도 유지됩니다. 업그레이드 후 **연결 확인 / 라이브러리 재검색**을 한 번 실행하고 소스 화면에 다시 진입하세요. 라이브러리를 추가·삭제하거나 권한을 바꾼 경우도 같습니다. 과거 4~6번 소스는 제거되었으며 기존 작품은 자동 이관되지 않습니다.
 
-일반 검증 명령은 `./gradlew :app:testDebugUnitTest`이며 실서버 테스트는 기본 실행에서 제외됩니다. 에뮬레이터·기기·실서버 검증과 APK 빌드는 별도 요청이 있을 때만 수행합니다.
+일반 검증 명령은 Windows PowerShell에서 `.\gradlew.bat :app:testDebugUnitTest`, Linux/macOS에서 `./gradlew :app:testDebugUnitTest`이며 실서버 테스트는 기본 실행에서 제외됩니다. 에뮬레이터·기기·실서버 검증과 APK 빌드는 별도 요청이 있을 때만 수행합니다.

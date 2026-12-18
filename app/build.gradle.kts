@@ -7,7 +7,7 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization")
 }
 
-val signingFile = providers.environmentVariable("BOOKORBIT_SIGNING_PROPERTIES").orNull
+val signingFile = providers.environmentVariable("BOOKORBIT_SIGNING_PROPERTIES").orNull?.takeIf { it.isNotBlank() }
 val releaseSecrets = Properties().apply {
     signingFile?.let { File(it).inputStream().use(::load) }
 }

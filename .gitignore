@@ -20,3 +20,7 @@ artifacts/
 *signing*.properties
 _site/
 release-assets/
+Thumbs.db
+Desktop.ini
+__pycache__/
+*.pyc

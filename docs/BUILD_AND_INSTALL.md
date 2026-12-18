@@ -20,7 +20,14 @@
 ## 기본 검증: 단위 테스트만
 
 ```sh
+# Linux / macOS
 ./gradlew :app:testDebugUnitTest
+```
+
+```powershell
+# Windows PowerShell
+.\scripts\check-env.ps1
+.\gradlew.bat :app:testDebugUnitTest
 ```
 
 `LiveServerTest`는 기본 작업에서 제외하므로 실서버 설정 환경변수가 있어도 실행되지 않습니다. 에뮬레이터·기기 호출과 APK 빌드·설치·서명 검증은 별도 사용자 요청이 있을 때만 수행합니다. 1.6.3은 기능 테스트를 로컬 JVM 단위 테스트로 제한했고, 후속 APK 빌드 요청으로 Debug/Release 빌드·서명 검사를 추가 실행했습니다. 로컬 wrapper URL과 체크섬에 기존 사용자 변경이 있어 캐시된 Gradle 8.14.4를 직접 사용한 내역은 [VERIFICATION.md](VERIFICATION.md)에 기록했습니다.
@@ -28,24 +35,32 @@
 ## 별도 빌드 요청 시 참고 명령
 
 ```sh
-# Android SDK 경로는 각 환경에 맞게 설정
+# Android SDK 경로는 각 환경에 맞게 설정 (Linux / macOS)
 export ANDROID_HOME=/absolute/path/android-sdk
 ./gradlew :app:testDebugUnitTest :app:assembleDebug
 ./gradlew :app:assembleRelease :app:lintDebug
 ```
 
-SDK 설치 예: Android Studio SDK Manager 또는 공식 command-line tools에서 `platforms;android-36`, `build-tools;36.0.0`, `platform-tools`를 설치합니다. `local.properties`는 로컬에서만 사용합니다. Gradle Wrapper는 distribution checksum을 확인하며 별도 시스템 Gradle 설치가 필요 없습니다.
+```powershell
+# Windows PowerShell (local.properties에 sdk.dir=C:/Users/<user>/AppData/Local/Android/Sdk 설정 가능)
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug
+.\gradlew.bat :app:assembleRelease :app:lintDebug
+```
+
+SDK 설치 예: Android Studio SDK Manager 또는 공식 command-line tools(`sdkmanager` / `sdkmanager.bat`)에서 `platforms;android-36`, `build-tools;36.0.0`, `platform-tools`를 설치합니다. `local.properties`는 로컬에서만 사용하며 Windows에서는 역슬래시 이스케이프 오류를 피하기 위해 `sdk.dir=C:/Users/<user>/AppData/Local/Android/Sdk`처럼 슬래시(`/`)를 사용합니다. Gradle Wrapper는 distribution checksum을 확인하며 별도 시스템 Gradle 설치가 필요 없습니다.
 
 `app/build/outputs/apk/debug/app-debug.apk`는 개발 키로 서명되어 즉시 설치 가능합니다. release는 아래 키 설정이 있을 때만 서명합니다.
 
 ## 릴리스 서명
 
-이번 작업의 개인 서명 자료는 저장소 밖 **`/home/ubuntu/.local/share/bookorbit-mihon-extension/`**에 있습니다. 디렉터리 0700, 키·properties 0600입니다. 같은 키를 보관해야 앞으로 동일 패키지의 APK를 업데이트할 수 있습니다. 키와 비밀번호 파일은 별도 안전한 장소에 백업하세요. APK의 공개 인증서 지문과 private key는 다릅니다.
+이번 작업의 기존 WSL 환경 개인 서명 자료는 저장소 밖 **`/home/ubuntu/.local/share/bookorbit-mihon-extension/`**에 보관되어 있었습니다(디렉터리 0700, 키·properties 0600). Windows 환경으로 이어서 릴리스 서명을 수행할 때는 기존 서명 키(`repo/signing-key.sha256` 지문과 일치하는 키)를 **`%LOCALAPPDATA%\bookorbit-mihon-extension\`** 같은 저장소 밖 경로로 옮기고 `icacls` 등으로 현재 사용자만 접근 가능하도록 NTFS 권한을 제한한 뒤 사용합니다. 같은 키를 보관해야 앞으로 동일 패키지의 APK를 업데이트할 수 있습니다. 키와 비밀번호 파일은 별도 안전한 장소에 백업하세요. APK의 공개 인증서 지문과 private key는 다릅니다.
 
-`release-signing.properties` 형식:
+`release-signing.properties` 형식 (Windows에서는 `storeFile` 경로에 `/` 사용 권장):
 
 ```properties
 storeFile=/absolute/private/release.p12
+# Windows 예: storeFile=C:/Users/<user>/AppData/Local/bookorbit-mihon-extension/release.p12
 storePassword=YOUR_LOCAL_PASSWORD
 keyAlias=bookorbit-independent
 keyPassword=YOUR_LOCAL_PASSWORD
@@ -54,16 +69,30 @@ keyPassword=YOUR_LOCAL_PASSWORD
 실행:
 
 ```sh
+# Linux / macOS
 BOOKORBIT_SIGNING_PROPERTIES=/home/ubuntu/.local/share/bookorbit-mihon-extension/release-signing.properties \
   ./gradlew :app:assembleRelease
+```
+
+```powershell
+# Windows PowerShell
+$env:BOOKORBIT_SIGNING_PROPERTIES = "$env:LOCALAPPDATA\bookorbit-mihon-extension\release-signing.properties"
+.\gradlew.bat :app:assembleRelease
 ```
 
 생성 APK는 v2 서명을 검증했습니다. release/debug는 서명이 다르므로 같은 패키지로 상호 덮어쓸 수 없습니다. 테스트 환경의 debug를 제거한 다음 release를 설치했으며, 일반 사용자는 release 한 종류를 유지하면 됩니다.
 
 ```sh
+# Linux / macOS
 adb install -r artifacts/bookorbit-1.6.3-release.apk
 ANDROID_HOME=/absolute/path/android-sdk ./scripts/verify-apk.sh \
   artifacts/bookorbit-1.6.3-release.apk
+```
+
+```powershell
+# Windows PowerShell (local.properties 또는 ANDROID_HOME 사용)
+adb install -r artifacts\bookorbit-1.6.3-release.apk
+.\scripts\verify-apk.ps1 -Apk artifacts\bookorbit-1.6.3-release.apk
 ```
 
 확장에는 Activity가 없으므로 Android 앱 서랍에서 실행하지 않습니다. Mihon에서 확장을 신뢰 승인한 후 소스 설정을 엽니다. APK 직접 설치가 가능하며, 스토어에서 설치·업데이트하려면 `https://10000je.github.io/mihon-bookorbit-extension/repo.json`을 Mihon 확장 스토어에 추가합니다. BookOrbit 서버 설정은 변경하지 않습니다. [GitHub 배포 절차](GITHUB_PUBLISHING.md)를 참고하세요.

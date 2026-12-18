@@ -27,28 +27,64 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def resolve_sdk_dir() -> Path:
+    sdk = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT")
+    if not sdk:
+        local_props = ROOT / "local.properties"
+        if local_props.is_file():
+            for raw_line in local_props.read_text(encoding="utf-8").splitlines():
+                line = raw_line.strip()
+                if not line or line.startswith(("#", "!")):
+                    continue
+                if "=" in line:
+                    key, value = line.split("=", 1)
+                    if key.strip() == "sdk.dir":
+                        sdk = (
+                            value.strip()
+                            .replace("\\\\", "\\")
+                            .replace("\\:", ":")
+                            .replace("\\=", "=")
+                        )
+                        break
+    require(sdk, "Set ANDROID_HOME, ANDROID_SDK_ROOT, or sdk.dir in local.properties")
+    return Path(sdk)
+
+
+def resolve_sdk_tool(sdk: Path, relative: str) -> Path:
+    base = sdk / relative
+    if os.name == "nt":
+        for ext in (".exe", ".bat", ".cmd", ""):
+            candidate = Path(str(base) + ext)
+            if candidate.is_file():
+                return candidate
+    return base
+
+
 def run(*args):
-    return subprocess.check_output([str(arg) for arg in args], text=True)
+    return subprocess.check_output(
+        [str(arg) for arg in args],
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
 
 
 def generate(args):
     require(re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", args.repository), "Invalid owner/repository")
-    sdk = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT")
-    require(sdk, "Set ANDROID_HOME or ANDROID_SDK_ROOT")
-    sdk = Path(sdk)
+    sdk = resolve_sdk_dir()
     apk = args.apk.resolve()
     require(apk.is_file(), "Release APK does not exist")
     require(re.fullmatch(r"[A-Za-z0-9_.-]+\.apk", apk.name), "Unsafe APK asset name")
 
     # APK v2 verification authenticates both the bytes and the manifest used below.
-    verification = run(sdk / "build-tools/36.0.0/apksigner", "verify", "--verbose", "--print-certs", apk)
+    verification = run(resolve_sdk_tool(sdk, "build-tools/36.0.0/apksigner"), "verify", "--verbose", "--print-certs", apk)
     fingerprints = re.findall(r"^Signer #\d+ certificate SHA-256 digest: ([a-f0-9]{64})$", verification, re.M)
-    pinned = (ROOT / "repo/signing-key.sha256").read_text().strip()
+    pinned = (ROOT / "repo/signing-key.sha256").read_text(encoding="utf-8").strip()
     require(re.fullmatch(r"[a-f0-9]{64}", pinned), "Invalid pinned signing certificate")
     require(fingerprints == [pinned], "APK must have exactly the pinned release signer; debug/other keys are refused")
     require("Verified using v2 scheme (APK Signature Scheme v2): true" in verification, "APK v2 signature required")
 
-    manifest = ET.fromstring(run(sdk / "cmdline-tools/latest/bin/apkanalyzer", "manifest", "print", apk))
+    manifest = ET.fromstring(run(resolve_sdk_tool(sdk, "cmdline-tools/latest/bin/apkanalyzer"), "manifest", "print", apk))
     require(manifest.get("package") == PACKAGE, "Unexpected APK package")
     version = manifest.get(ANDROID + "versionName")
     code = int(manifest.get(ANDROID + "versionCode", "0"))
@@ -61,7 +97,7 @@ def generate(args):
     metadata = {item.get(ANDROID + "name"): item.get(ANDROID + "value") for item in app.findall("meta-data")}
     # Some command-line tools render float metadata as a rounded raw integer
     # (e.g. 1070386368.000000). Read the typed value with pinned aapt2 instead.
-    tree = run(sdk / "build-tools/36.0.0/aapt2", "dump", "xmltree", "--file", "AndroidManifest.xml", apk)
+    tree = run(resolve_sdk_tool(sdk, "build-tools/36.0.0/aapt2"), "dump", "xmltree", "--file", "AndroidManifest.xml", apk)
     api_match = re.search(r':name\([^)]+\)="tachiyomix\.extensionLib"[^\n]*\n\s+A: [^\n]*:value\([^)]+\)=([^\s]+)', tree)
     require(api_match, "Missing typed extension API metadata")
     api_value = api_match[1].strip('"')
@@ -71,9 +107,9 @@ def generate(args):
 
     # Derive the immutable slot IDs/count/language from this release's own source.
     source_root = args.source_root / "app/src/main/kotlin/app/bookorbit/mihonext"
-    identity = (source_root / "model/Identity.kt").read_text()
-    factory = (source_root / "BookOrbitSourceFactory.kt").read_text()
-    source = (source_root / "BookOrbitSource.kt").read_text()
+    identity = (source_root / "model/Identity.kt").read_text(encoding="utf-8")
+    factory = (source_root / "BookOrbitSourceFactory.kt").read_text(encoding="utf-8")
+    source = (source_root / "BookOrbitSource.kt").read_text(encoding="utf-8")
     base_match = re.search(r"const val BASE_SLOT_SOURCE_ID = ([\d_]+)L", identity)
     # Older release sources used a literal range; current sources share Identity.SOURCE_COUNT.
     if "(1..Identity.SOURCE_COUNT).map" in factory:
@@ -123,9 +159,9 @@ def generate(args):
     }
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
-    (output / "repo.json").write_text(json.dumps(store, ensure_ascii=False, indent=2) + "\n")
-    (output / "index.json").write_text(json.dumps(store["extensionList"], ensure_ascii=False, indent=2) + "\n")
-    (output / "SHA256SUMS").write_text(hashlib.sha256(apk.read_bytes()).hexdigest() + "  " + apk.name + "\n")
+    (output / "repo.json").write_text(json.dumps(store, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    (output / "index.json").write_text(json.dumps(store["extensionList"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    (output / "SHA256SUMS").write_text(hashlib.sha256(apk.read_bytes()).hexdigest() + "  " + apk.name + "\n", encoding="utf-8", newline="\n")
     (output / ".nojekyll").touch()
     icon = ROOT / "repo/icon.png"
     if icon.resolve() != (output / "icon.png").resolve():
